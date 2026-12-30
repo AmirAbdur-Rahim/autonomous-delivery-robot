@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="delivery_rover">
+  <link name="base_footprint" />
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.0275" />
+      <geometry>
+        <box size="0.2 0.253 0.055" />
+      </geometry>
+      <material name="base_finish">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.045" />
+  </joint>
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder length="0.02" radius="0.035" />
+      </geometry>
+      <material name="lidar_finish">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <origin xyz="-0.047 0.065 0.125" />
+  </joint>
+  <link name="fl_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.07" radius="0.06" />
+      </geometry>
+      <material name="fl_wheel_finish">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="fl_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="fl_wheel_link" />
+    <origin xyz="-0.14 0.095 0.015" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="fr_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.07" radius="0.06" />
+      </geometry>
+      <material name="fr_wheel_finish">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="fr_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="fr_wheel_link" />
+    <origin xyz="0.14 0.095 0.015" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="bl_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.07" radius="0.06" />
+      </geometry>
+      <material name="bl_wheel_finish">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="bl_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="bl_wheel_link" />
+    <origin xyz="-0.14 -0.095 0.015" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="br_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.07" radius="0.06" />
+      </geometry>
+      <material name="br_wheel_finish">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="br_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="br_wheel_link" />
+    <origin xyz="0.14 -0.095 0.015" />
+    <axis xyz="1 0 0" />
+  </joint>
+</robot>

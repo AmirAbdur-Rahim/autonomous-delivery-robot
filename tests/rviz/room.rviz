@@ -1,0 +1,51 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Background Color: 36; 51; 66
+    Fixed Frame: map
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Alpha: 1
+      Draw Behind: true
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Group 16 rover
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+      Value: true
+    - Class: rviz_default_plugins/LaserScan
+      Name: Synthetic scan
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 5
+      Style: Points
+      Size (Pixels): 4
+      Color Transformer: FlatColor
+      Color: 255; 77; 29
+      Decay Time: 0
+      Value: true
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 156
+      Angle: 0
+      X: 0
+      Y: 0
+      Value: TopDownOrtho (rviz)
+  Value: true
+Window Geometry:
+  Height: 840
+  Width: 1280

@@ -15,3 +15,19 @@ __pycache__/
 
 # RViz2 test outputs
 /results/
+
+# Original project records and camera media stay in the private archive.
+/archive/
+/docs/reports/
+/docs/media/
+*.zip
+*.pdf
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.heic
+*.bag
+/docs/images/physical/
+/firmware/archive/
+*.ino

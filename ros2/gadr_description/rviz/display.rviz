@@ -1,0 +1,44 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Background Color: 53; 69; 80
+    Fixed Frame: base_footprint
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor
+      Cell Size: 0.1
+      Plane Cell Count: 16
+      Color: 114; 144; 158
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Group 16 rover
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Visual Enabled: true
+      Collision Enabled: false
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: Frames
+      Marker Scale: 0.13
+      Value: false
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.93
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.065
+      Pitch: 0.73
+      Yaw: 2.35
+  Value: true
+Window Geometry:
+  Height: 840
+  Width: 1280

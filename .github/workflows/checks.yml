@@ -1,0 +1,87 @@
+name: Rover checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check the public file list
+        shell: bash
+        run: |
+          if git ls-files | grep -Ei '^(archive/|docs/reports/|docs/media/|docs/images/physical/|firmware/archive/)|[.](zip|pdf|bag|mcap|db3|mp4|mov|jpe?g|heic|ino)$'; then
+            echo "Private project records found in the portfolio."
+            exit 1
+          fi
+      - run: sh firmware/tests/run.sh
+      - run: python3 tools/check_repo.py
+
+  description:
+    runs-on: ubuntu-24.04
+    container: ros:humble-ros-base-jammy
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install headless model dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends liburdfdom-tools python3-colcon-common-extensions \
+            ros-humble-joint-state-publisher ros-humble-robot-state-publisher ros-humble-tf2-ros-py
+      - name: Build and verify the six transforms
+        run: |
+          source /opt/ros/humble/setup.bash
+          check_urdf ros2/gadr_description/urdf/rover.urdf
+          colcon build --base-paths ros2 --packages-select gadr_description
+          source install/setup.bash
+          export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=16
+          ros2 launch gadr_description display.launch.py rviz:=false &
+          viewer=$!
+          trap 'kill -INT "$viewer" 2>/dev/null || true' EXIT
+          python3 tools/check_tf.py
+
+  visualization:
+    runs-on: ubuntu-24.04
+    container: ros:humble-ros-base-jammy
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install ROS 2 visualization and software rendering
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends xvfb xauth imagemagick python3-pil \
+            libgl1-mesa-dri python3-colcon-common-extensions ros-humble-rviz2 \
+            ros-humble-slam-toolbox ros-humble-joint-state-publisher \
+            ros-humble-robot-state-publisher ros-humble-tf2-ros-py
+      - name: Run synthetic mapping and check the RViz2 display
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --base-paths ros2 --packages-select gadr_description
+          source install/setup.bash
+          xvfb-run -a -s "-screen 0 1280x840x24" bash tests/rviz/capture.sh
+      - name: Show diagnostic output
+        if: always()
+        run: |
+          for log in results/*.log; do
+            if test -f "$log"; then echo "$log"; tail -n 30 "$log"; fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: rviz2-validation
+          path: results/
+          retention-days: 7

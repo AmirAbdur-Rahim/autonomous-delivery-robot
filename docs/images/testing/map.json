@@ -1,0 +1,16 @@
+{
+  "input_type": "synthetic",
+  "beams_per_scan": 720,
+  "pose_steps": 11,
+  "room_angle_degrees": 10.0,
+  "frame": "map",
+  "resolution_m": 0.05,
+  "width_cells": 89,
+  "height_cells": 70,
+  "occupied_cells": 303,
+  "free_cells": 3925,
+  "unknown_cells": 2002,
+  "wall_checks_passed": 4,
+  "wall_tolerance_m": 0.1,
+  "required_cells_per_wall": 3
+}
