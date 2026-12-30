@@ -1,0 +1,17 @@
+# Local builds and ROS workspaces
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+*.o
+*.out
+
+# Local sensor recordings and configuration
+*.db3
+*.mcap
+.env
+.DS_Store
+
+# RViz2 test outputs
+/results/
